@@ -1,0 +1,162 @@
+<div id="projectsView" hidden></div>
+<div id="otherView">
+  <section class="page-head">
+    <div>
+      <div class="eyebrow">Local Development</div>
+      <h1>Local development</h1>
+      <p>Kumpulan alamat IP, port, dan route layanan lokal dengan cek status aktif otomatis.</p>
+    </div>
+    <div class="head-actions">
+      <button class="secondary" id="localCheckAllBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        <span>Cek status</span>
+      </button>
+      <button class="primary" id="localAddBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Tambah IP</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="metric-strip" aria-label="Ringkasan local development">
+    <div class="metric-cell">
+      <div class="metric-label"><span>Total layanan</span><span class="metric-dot"></span></div>
+      <div class="metric-value" id="localTotalStat">00</div>
+      <div class="metric-sub">Endpoint tersimpan</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-label"><span>Active (On)</span><span class="metric-dot on"></span></div>
+      <div class="metric-value" id="localActiveStat">00</div>
+      <div class="metric-sub">Route dapat diakses</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-label"><span>Inactive (Off)</span><span class="metric-dot amber"></span></div>
+      <div class="metric-value" id="localInactiveStat">00</div>
+      <div class="metric-sub">Route tidak terjangkau</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-label"><span>IP unik</span><span class="metric-dot indigo"></span></div>
+      <div class="metric-value" id="localUniqueIpStat">00</div>
+      <div class="metric-sub">Host berbeda terdaftar</div>
+    </div>
+  </section>
+
+  <section class="projects-toolbar">
+    <div class="filter-tabs" role="tablist" aria-label="Filter status layanan lokal">
+      <button type="button" class="filter-tab active" data-local-filter="all" role="tab" aria-selected="true">
+        <span>Semua</span><span class="filter-count" id="localCountAll">0</span>
+      </button>
+      <button type="button" class="filter-tab" data-local-filter="On" role="tab" aria-selected="false">
+        <span>Active</span><span class="filter-count" id="localCountOn">0</span>
+      </button>
+      <button type="button" class="filter-tab" data-local-filter="Off" role="tab" aria-selected="false">
+        <span>Inactive</span><span class="filter-count" id="localCountOff">0</span>
+      </button>
+    </div>
+
+    <div class="toolbar-right">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        <input id="localSearch" type="search" placeholder="Cari nama, IP, port, atau route..." autocomplete="off" />
+        <span class="search-kbd" aria-hidden="true">/</span>
+      </div>
+      <div class="view-toggle" role="group" aria-label="Mode tampilan">
+        <button type="button" class="active" data-local-layout="table" title="Tampilan tabel" aria-label="Tampilan tabel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button type="button" data-local-layout="grid" title="Tampilan kartu" aria-label="Tampilan kartu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-card" id="localTableWrap">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>IP Address</th>
+            <th>Port</th>
+            <th>Status</th>
+            <th style="width:92px"></th>
+          </tr>
+        </thead>
+        <tbody id="localRows"></tbody>
+      </table>
+    </div>
+    <div class="table-foot">
+      <span id="localResultCount">Memuat layanan lokal...</span>
+      <span>Status dicek langsung ke IP, port, dan route asli</span>
+    </div>
+  </section>
+
+  <section class="project-cards-grid" id="localCardsGrid" hidden></section>
+
+  <section class="lower" id="localLower">
+    <div class="lower-card">
+      <div class="lower-title">
+        <h3>Aktivitas local development</h3>
+        <button type="button" data-goto="overview">Lihat semua →</button>
+      </div>
+      <div class="empty">Memuat aktivitas...</div>
+    </div>
+    <div class="lower-card">
+      <div class="lower-title">
+        <h3>Distribusi status</h3>
+      </div>
+      <div class="empty">Memuat ringkasan...</div>
+    </div>
+  </section>
+</div>
+<div id="projectDetailView" hidden></div>
+
+<div class="modal-backdrop" id="localModalBackdrop">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="localModalTitle">
+    <div class="modal-header">
+      <div>
+        <h2 id="localModalTitle">Tambah IP</h2>
+        <p>Status Active/Inactive dicek otomatis dari keterjangkauan IP, port, dan route.</p>
+      </div>
+      <button class="close" id="localCloseModal" type="button" aria-label="Tutup">×</button>
+    </div>
+    <form id="localForm">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="localName">Nama</label>
+          <input id="localName" name="name" placeholder="Contoh: Proxmox" required />
+        </div>
+        <div class="field">
+          <label for="localIp">IP Address</label>
+          <input id="localIp" name="ip" placeholder="Contoh: 192.168.1.10" required />
+        </div>
+        <div class="field">
+          <label for="localPort">Port</label>
+          <input id="localPort" name="port" type="number" min="1" max="65535" inputmode="numeric" placeholder="Contoh: 8006" />
+        </div>
+        <div class="field">
+          <label for="localProtocol">Protokol</label>
+          <select id="localProtocol" name="protocol">
+            <option value="http">HTTP</option>
+            <option value="https">HTTPS</option>
+            <option value="ssh">SSH</option>
+            <option value="tcp">TCP</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="localRoutePath">Route / Path</label>
+          <input id="localRoutePath" name="route_path" placeholder="Opsional, contoh: /health" />
+        </div>
+        <div class="field full">
+          <label for="localDescription">Catatan singkat</label>
+          <textarea id="localDescription" name="description" placeholder="Catatan opsional, misal fungsi node atau layanan..."></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="secondary" type="button" id="localCancelModal">Batal</button>
+        <button class="primary" type="submit" id="localSubmitBtn">Simpan IP</button>
+      </div>
+    </form>
+  </section>
+</div>

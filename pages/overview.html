@@ -1,12 +1,12 @@
 <div id="projectsView" hidden></div>
 <div id="otherView">
   <section id="overviewHeading"></section>
-  <section class="view-stats" id="overviewStats"></section>
+  <section class="metric-strip" id="overviewStats" aria-label="Statistik workspace"></section>
   <div class="view-grid">
     <section class="view-card view-span-2">
       <div class="lower-title">
         <h3>Project terbaru</h3>
-        <button type="button" data-goto="projects">Lihat semua project →</button>
+        <button type="button" data-goto="projects">Lihat semua →</button>
       </div>
       <div class="project-list" id="overviewProjects"></div>
     </section>
@@ -16,20 +16,23 @@
       </div>
       <div class="activity-list" id="overviewActivity"></div>
     </section>
-    <section class="view-card">
-      <h3>Project Active</h3>
-      <p id="overviewOnSummary"></p>
-      <div class="budget">
-        <div class="progress"><i id="overviewOnProgress"></i></div>
-      </div>
-    </section>
     <section class="view-card view-span-2">
-      <h3>Distribusi status</h3>
-      <p id="overviewOffSummary"></p>
-      <div class="status-bar-stacked" id="overviewStackedBar">
+      <div class="lower-title">
+        <h3>Distribusi status</h3>
+      </div>
+      <p id="overviewOnSummary" style="margin-top:0"></p>
+      <div class="status-bar-stacked" style="margin-top:14px">
         <div class="seg-on" id="overviewSegOn" style="width:0%"></div>
         <div class="seg-off" id="overviewSegOff" style="width:0%"></div>
       </div>
+      <p id="overviewOffSummary" style="font-size:12.5px"></p>
+    </section>
+    <section class="view-card">
+      <div class="lower-title">
+        <h3>Deadline terdekat</h3>
+        <button type="button" data-goto="calendar">Kalender →</button>
+      </div>
+      <div class="project-list" id="overviewUpcoming"></div>
     </section>
   </div>
 </div>

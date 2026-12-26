@@ -1,9 +1,9 @@
 <div id="projectsView">
   <section class="page-head">
     <div>
-      <div class="eyebrow">Workspace projects</div>
-      <h1>Project management</h1>
-      <p>Kelola status, deadline, dan detail seluruh project kamu dalam satu tempat.</p>
+      <div class="eyebrow">Projects</div>
+      <h1>Project workspace</h1>
+      <p>Kelola seluruh project, status aktif, deadline, dan APP ID dalam satu tampilan bersih.</p>
     </div>
     <div class="head-actions">
       <button class="primary" id="addBtn" type="button">
@@ -13,59 +13,60 @@
     </div>
   </section>
 
-  <section class="stats">
-    <div class="stat">
-      <div class="stat-head">
-        <span>Total projects</span>
-        <span class="stat-icon slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h4.5l2 2H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></span>
-      </div>
-      <div class="stat-num" id="totalStat">00</div>
-      <div class="stat-foot">Project aktif di workspace</div>
+  <section class="metric-strip" aria-label="Ringkasan project">
+    <div class="metric-cell">
+      <div class="metric-label"><span>Total projects</span><span class="metric-dot"></span></div>
+      <div class="metric-value" id="totalStat">00</div>
+      <div class="metric-sub">Tidak termasuk arsip</div>
     </div>
-    <div class="stat">
-      <div class="stat-head">
-        <span>Active (On)</span>
-        <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
-      </div>
-      <div class="stat-num" id="activeStat">00</div>
-      <div class="stat-foot">Sedang berjalan saat ini</div>
+    <div class="metric-cell">
+      <div class="metric-label"><span>Active (On)</span><span class="metric-dot on"></span></div>
+      <div class="metric-value" id="activeStat">00</div>
+      <div class="metric-sub">Sedang berjalan</div>
     </div>
-    <div class="stat">
-      <div class="stat-head">
-        <span>Inactive (Off)</span>
-        <span class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12h6"/></svg></span>
-      </div>
-      <div class="stat-num" id="reviewStat">00</div>
-      <div class="stat-foot">Menunggu diaktifkan</div>
+    <div class="metric-cell">
+      <div class="metric-label"><span>Inactive (Off)</span><span class="metric-dot amber"></span></div>
+      <div class="metric-value" id="reviewStat">00</div>
+      <div class="metric-sub">Menunggu diaktifkan</div>
     </div>
-    <div class="stat">
-      <div class="stat-head">
-        <span>Deadline bulan ini</span>
-        <span class="stat-icon indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-      </div>
-      <div class="stat-num" id="completeStat">00</div>
-      <div class="stat-foot">Tenggat pada bulan berjalan</div>
+    <div class="metric-cell">
+      <div class="metric-label"><span>Deadline bulan ini</span><span class="metric-dot indigo"></span></div>
+      <div class="metric-value" id="completeStat">00</div>
+      <div class="metric-sub">Tenggat bulan berjalan</div>
     </div>
   </section>
 
-  <section class="content-card">
-    <div class="card-head">
-      <div>
-        <h2>Daftar project</h2>
-        <p>Cari, filter status, atau buka detail untuk mengelola App ID.</p>
+  <section class="projects-toolbar">
+    <div class="filter-tabs" role="tablist" aria-label="Filter status project">
+      <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
+        <span>Semua</span><span class="filter-count" id="countAll">0</span>
+      </button>
+      <button type="button" class="filter-tab" data-filter="On" role="tab" aria-selected="false">
+        <span>Active</span><span class="filter-count" id="countOn">0</span>
+      </button>
+      <button type="button" class="filter-tab" data-filter="Off" role="tab" aria-selected="false">
+        <span>Inactive</span><span class="filter-count" id="countOff">0</span>
+      </button>
+    </div>
+
+    <div class="toolbar-right">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        <input id="search" type="search" placeholder="Cari project atau client..." autocomplete="off" />
+        <span class="search-kbd" aria-hidden="true">/</span>
       </div>
-      <div class="filters">
-        <div class="search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
-          <input id="search" type="search" placeholder="Cari nama atau client..." autocomplete="off" />
-        </div>
-        <select class="select" id="filter" aria-label="Filter status project">
-          <option value="all">Semua status</option>
-          <option value="On">Active (On)</option>
-          <option value="Off">Inactive (Off)</option>
-        </select>
+      <div class="view-toggle" role="group" aria-label="Mode tampilan">
+        <button type="button" class="active" data-layout="table" title="Tampilan tabel" aria-label="Tampilan tabel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button type="button" data-layout="grid" title="Tampilan kartu" aria-label="Tampilan kartu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </button>
       </div>
     </div>
+  </section>
+
+  <section class="content-card" id="projectsTableWrap">
     <div class="table-wrap">
       <table>
         <thead>
@@ -74,7 +75,7 @@
             <th>Client</th>
             <th>Status</th>
             <th>Deadline</th>
-            <th style="width:56px"></th>
+            <th style="width:52px"></th>
           </tr>
         </thead>
         <tbody id="projectRows"></tbody>
@@ -82,13 +83,11 @@
     </div>
     <div class="table-foot">
       <span id="resultCount">Memuat project...</span>
-      <div class="pagination" aria-label="Paginasi">
-        <button type="button" disabled aria-label="Sebelumnya">‹</button>
-        <button type="button" class="on" aria-current="page">1</button>
-        <button type="button" disabled aria-label="Berikutnya">›</button>
-      </div>
+      <span>Klik project untuk membuka detail &amp; APP ID</span>
     </div>
   </section>
+
+  <section class="project-cards-grid" id="projectCardsGrid" hidden></section>
 
   <section class="lower">
     <div class="lower-card">
@@ -100,7 +99,7 @@
     </div>
     <div class="lower-card">
       <div class="lower-title">
-        <h3>Ringkasan status</h3>
+        <h3>Distribusi status</h3>
       </div>
       <div class="empty">Memuat ringkasan...</div>
     </div>

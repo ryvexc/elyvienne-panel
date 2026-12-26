@@ -1,0 +1,36 @@
+<div id="projectsView" hidden></div>
+<div id="otherView">
+  <section id="overviewHeading"></section>
+  <section class="view-stats" id="overviewStats"></section>
+  <div class="view-grid">
+    <section class="view-card view-span-2">
+      <div class="lower-title">
+        <h3>Project terbaru</h3>
+        <button type="button" data-goto="projects">Lihat semua project →</button>
+      </div>
+      <div class="project-list" id="overviewProjects"></div>
+    </section>
+    <section class="view-card">
+      <div class="lower-title">
+        <h3>Aktivitas terbaru</h3>
+      </div>
+      <div class="activity-list" id="overviewActivity"></div>
+    </section>
+    <section class="view-card">
+      <h3>Project Active</h3>
+      <p id="overviewOnSummary"></p>
+      <div class="budget">
+        <div class="progress"><i id="overviewOnProgress"></i></div>
+      </div>
+    </section>
+    <section class="view-card view-span-2">
+      <h3>Distribusi status</h3>
+      <p id="overviewOffSummary"></p>
+      <div class="status-bar-stacked" id="overviewStackedBar">
+        <div class="seg-on" id="overviewSegOn" style="width:0%"></div>
+        <div class="seg-off" id="overviewSegOff" style="width:0%"></div>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="projectDetailView" hidden></div>

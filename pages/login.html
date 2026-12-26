@@ -1,0 +1,24 @@
+<section class="auth-card">
+  <div class="auth-brand">
+    <div class="brand-mark">E</div>
+    <div>
+      <div class="brand-name">Elyvienne</div>
+      <div class="brand-sub">Project workspace</div>
+    </div>
+  </div>
+  <h1>Selamat datang kembali</h1>
+  <p>Masuk ke workspace untuk melanjutkan pengelolaan project.</p>
+  <form class="auth-form" id="authForm">
+    <div class="field">
+      <label for="authEmail">Email</label>
+      <input id="authEmail" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required />
+    </div>
+    <div class="field">
+      <label for="authPassword">Password</label>
+      <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Password kamu" required />
+    </div>
+    <div class="auth-error" id="authError" role="alert"></div>
+    <button class="primary" type="submit">Masuk ke workspace</button>
+  </form>
+  <p class="auth-switch">Belum punya akun? <a href="/register">Daftar sekarang</a></p>
+</section>
